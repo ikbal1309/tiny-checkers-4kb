@@ -54,7 +54,7 @@ def ev(b,s):
  t=0
  for p,i in zip(b,range(32)):t+=V[p*32+i]
  return t if s==1 else -t
-TT={};ND=[0];AB=[0];BUD=20000
+TT={};ND=[0];AB=[0];BUD=6000
 def qs(b,s,a,be,qd):
  ND[0]+=1
  if ND[0]>BUD:AB[0]=1;return 0
@@ -74,7 +74,7 @@ def qs(b,s,a,be,qd):
 def sr(b,s,d,a,be,pl):
  ND[0]+=1
  if ND[0]>BUD:AB[0]=1;return 0
- if d<=0:return qs(b,s,a,be,10)
+ if d<=0:return qs(b,s,a,be,8)
  k=(bytes(b),s,d);e=TT.get(k)
  if e and e[0]>=d:
   if e[2]==0:return e[1]
@@ -83,7 +83,7 @@ def sr(b,s,d,a,be,pl):
  ms=gen(b,s)
  if not ms:return -100000+pl
  if e and e[3] in ms:ms.remove(e[3]);ms.insert(0,e[3])
- ms.sort(key=lambda m:(-len(m[1]),m[0][-1]//4 not in (0,7)))
+ ms.sort(key=lambda m:-len(m[1]))
  best=-10**9;bm=None;fl=2
  for m in ms:
   p,cs=app(b,m);v=-sr(b,s^2,d-1,-be,-a,pl+1);un(b,m,p,cs)
@@ -97,8 +97,8 @@ def choose(b,s):
  ms=gen(b,s)
  if len(ms)==1:return ms[0]
  ND[0]=0;AB[0]=0;best=ms[0]
- ms.sort(key=lambda m:(-len(m[1]),m[0][-1]//4 not in (0,7)))
- for d in (2,4,6,8,10,12):
+ ms.sort(key=lambda m:-len(m[1]))
+ for d in (4,6,8,10,12):
   if AB[0]:break
   a=-10**9;cur=None
   for m in ms:
