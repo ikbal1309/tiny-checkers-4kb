@@ -54,7 +54,7 @@ def ev(b,s):
  t=0
  for p,i in zip(b,range(32)):t+=V[p*32+i]
  return t if s==1 else -t
-TT={};ND=[0];AB=[0];BUD=6000
+TT={};ND=[0];AB=[0];BUD=9000
 def qs(b,s,a,be,qd):
  ND[0]+=1
  if ND[0]>BUD:AB[0]=1;return 0
